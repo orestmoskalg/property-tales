@@ -345,8 +345,8 @@ html[data-mode="giorno"] .hero:not(.phero) .hero__media.is-live+.hero__shade::af
 .hero__img,.hero__film{object-position:var(--fx,50%) 55%}
 .hero__body{bottom:clamp(120px,17vh,190px)}
 .hero:not(:has(.hero__stats)) .hero__body{bottom:clamp(64px,11vh,120px)}.hero:not(:has(.hero__stats)) .hero__play{bottom:clamp(64px,11vh,120px)}
-.hero--home .hero__title{font-size:clamp(52px,6.2vw,112px);line-height:.94}.hero--home .hero__img{object-position:50% 42%}
-@media (prefers-reduced-motion:no-preference){.hero--home .hero__img{animation:hz 26s ease-in-out infinite alternate;transform-origin:52% 58%}@keyframes hz{from{transform:scale(1)}to{transform:scale(1.07)}}}
+.hero--home .hero__title{font-size:clamp(52px,6.2vw,112px);line-height:.94}
+@media not all and (max-width:820px) and (orientation:portrait){.hero__film{object-position:var(--fxl,50%) 55%}}
 .hero__houses{grid-template-columns:repeat(3,1fr)}
 .hero__houses a{display:flex;align-items:baseline;gap:16px;padding:22px var(--pad) 24px;color:#fff;text-decoration:none;border-right:1px solid rgba(255,255,255,.16);transition:background .4s}
 .hero__houses a:last-child{border:0}.hero__houses a:hover{background:rgba(255,255,255,.1)}
@@ -404,7 +404,8 @@ picture{display:contents}
 .pk{position:absolute;inset:0;z-index:0;opacity:0;visibility:hidden}.pk.was{z-index:1;opacity:1;visibility:visible}.pk.is-on{z-index:2;opacity:1;visibility:visible}
 .pk.in-r{animation:pkr .95s var(--ease) both}.pk.in-l{animation:pkl .95s var(--ease) both}@keyframes pkr{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}@keyframes pkl{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.pk.in-r,.pk.in-l{animation:none}}
-.pk img,.pk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 55%}.pk video{opacity:0;transition:opacity .9s}.pk.is-live video{opacity:1}
+.pk img,.pk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fxl,50%) 55%}.pk video{opacity:0;transition:opacity .35s}.pk.is-live video{opacity:1}
+@media (max-width:820px) and (orientation:portrait){.pk img,.pk video{object-position:var(--fx,50%) 55%}}
 .hero--pick .hero__shade{z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,0) 24%,rgba(0,0,0,.06) 40%,rgba(0,0,0,.44) 68%,rgba(0,0,0,.78) 100%),linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 62%)}
 .hero--pick .hero__body{max-width:none;z-index:4;display:grid;align-items:end;bottom:clamp(170px,24vh,250px)}
 .hb{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .22s ease,transform .5s var(--ease),visibility 0s .22s}

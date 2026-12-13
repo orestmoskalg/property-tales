@@ -82,23 +82,24 @@
   const pk = document.querySelector("[data-pick]");
   if (pk) {
     const L = $$(".pk", pk), B = $$(".hb", pk), A = $$(".hero__houses a", pk), strip = $$(".hero__houses", pk)[0], pb = $$(".hero__play", pk)[0]; let cur = 0, timer = 0, tidy = 0, hold = false, stop = reduce;
-    const vid = i => $$("video", L[i])[0];
-    L.forEach((l, i) => { const v = vid(i); if (v) v.addEventListener("playing", () => l.classList.add("is-live"), { once: true }); });
+    const lay = i => Math.max(i - 1, 0), after = i => i === B.length - 1 ? 1 : i + 1, vid = i => $$("video", L[lay(i)])[0];
+    L.forEach(l => { const v = $$("video", l)[0]; if (v) v.addEventListener("playing", () => l.classList.add("is-live"), { once: true }); });
     const run = i => { const v = vid(i); if (v && !lite && !stop) { load(v); play(v); } };
     const go = i => {
       if (i === cur) { run(i); return; }
-      const a = cur; cur = i; clearTimeout(tidy); L.forEach((l, k) => { l.classList.toggle("was", k === a); l.classList.toggle("is-on", k === i); l.classList.remove("in-r", "in-l"); }); L[i].classList.add(i > a ? "in-r" : "in-l");
+      const a = lay(cur), z = lay(i); cur = i;
+      if (a !== z) { clearTimeout(tidy); L.forEach((l, k) => { l.classList.toggle("was", k === a); l.classList.toggle("is-on", k === z); l.classList.remove("in-r", "in-l"); }); L[z].classList.add(z > a ? "in-r" : "in-l"); }
       B.forEach((b, k) => { b.classList.toggle("is-on", k === i); if (k === i) b.removeAttribute("aria-hidden"); else b.setAttribute("aria-hidden", "true"); });
       A.forEach((x, k) => x.classList.toggle("is-on", k === i - 1)); run(i);
-      tidy = setTimeout(() => { L.forEach((l, k) => { if (k !== cur) { l.classList.remove("was"); const v = vid(k); if (v && v.getAttribute("src")) v.pause(); } }); }, 1200);
-      const n = vid((i + 1) % L.length); if (n && !lite && !stop) setTimeout(() => { if (cur === i) load(n); }, 2500);
+      tidy = setTimeout(() => { L.forEach((l, k) => { if (k !== lay(cur)) { l.classList.remove("was"); const v = $$("video", l)[0]; if (v && v.getAttribute("src")) v.pause(); } }); }, 1200);
+      const n = vid(after(i)); if (n && !lite && !stop) setTimeout(() => { if (cur === i) load(n); }, 2500);
     };
-    const next = () => { clearTimeout(timer); if (!stop && !hold) timer = setTimeout(() => { if (!document.hidden) go((cur + 1) % L.length); next(); }, cur ? 7500 : 5500); };
+    const next = () => { clearTimeout(timer); if (!stop && !hold) timer = setTimeout(() => { if (!document.hidden) go(after(cur)); next(); }, cur ? 7500 : 5500); };
     A.forEach((x, k) => { const on = () => { hold = true; clearTimeout(timer); go(k + 1); }; x.addEventListener("mouseenter", on); x.addEventListener("focus", on); });
     const off = () => { hold = false; next(); }; strip.addEventListener("mouseleave", off); strip.addEventListener("focusout", e => { if (!strip.contains(e.relatedTarget)) off(); });
     const mark = () => { pb.classList.toggle("is-paused", stop); pb.setAttribute("aria-label", stop ? T.playv : T.pausev); };
     pb.addEventListener("click", () => { stop = !stop; mark(); const v = vid(cur); if (stop) { clearTimeout(timer); if (v) v.pause(); } else { run(cur); next(); } });
-    if (lite) pb.hidden = true; mark(); later(() => { if (!lite && !stop) load(vid(1)); next(); });
+    if (lite) pb.hidden = true; mark(); run(0); later(() => { if (!lite && !stop) setTimeout(() => load(vid(2)), 1500); next(); });
   }
   if (T.av) { const av = new Image(); av.onerror = () => $$("a[data-webp]").forEach(a => { a.href = a.dataset.webp; }); av.src = T.av; }
   if (document.querySelector(".lb")) {
