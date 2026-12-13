@@ -5,7 +5,8 @@
   const t = document.querySelector(".nav__toggle"), m = document.getElementById("menu");
   if (t && m) t.addEventListener("click", () => { const o = m.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); });
   const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  const load = v => { const u = small && v.dataset.small || v.dataset.src; if (v.getAttribute("src") !== u) { v.src = u; v.preload = "auto"; } };
+  const heal = (v, n) => { clearTimeout(v.healT); v.healT = setTimeout(() => { if (v.readyState > 0 || n > 1 || !v.getAttribute("src")) return; const on = !v.paused; v.load(); if (on) play(v); heal(v, n + 1); }, 7000); };
+  const load = v => { const u = small && v.dataset.small || v.dataset.src; if (v.getAttribute("src") !== u) { v.src = u; v.preload = "auto"; } if (!v.readyState) heal(v, 0); };
   const later = fn => { if (document.readyState === "complete") setTimeout(fn, 200); else addEventListener("load", () => setTimeout(fn, 200), { once: true }); };
   const onScreen = (v, hold) => {
     if (!("IntersectionObserver" in window)) return;
